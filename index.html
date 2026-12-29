@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rugved Gajanan Tikhile | Portfolio</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--muted:#9da7b3;--line:#30363d;--a:#58a6ff;--b:#bc8cff}
+.light{--bg:#f6f8fa;--card:#fff;--text:#1f2328;--muted:#59636e;--line:#d1d9e0;--a:#0969da;--b:#8250df}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+canvas{position:fixed;inset:0;z-index:-1}
+nav{position:sticky;top:0;display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:14px;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav a{color:var(--text);text-decoration:none}
+nav a:hover{color:var(--a)}
+button{background:none;border:1px solid var(--line);color:var(--text);border-radius:20px;padding:2px 12px;cursor:pointer}
+header{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.2;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+#typed{font:1.3rem monospace;min-height:2.2em;margin:14px 0}
+#typed::after{content:"|";animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.btn{display:inline-block;padding:10px 24px;border-radius:30px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;text-decoration:none}
+section{max-width:860px;margin:auto;padding:60px 20px}
+h2{margin-bottom:20px;border-bottom:2px solid var(--a);display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--a)}
+.card p,.muted{color:var(--muted)}
+.card a{color:var(--a)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:8px 20px}
+.js .reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.js .reveal.show{opacity:1;transform:none}
+footer{text-align:center;padding:30px;color:var(--muted)}
+h1{animation:shine 4s linear infinite;background-image:linear-gradient(90deg,var(--a),var(--b),#ff7eb6,var(--a));background-size:300% 100%}
+@keyframes shine{to{background-position:300% 0}}
+header>*{animation:rise .8s both}
+header>h1{animation:rise .8s .15s both,shine 4s linear infinite}
+header>#typed{animation-delay:.3s}header>.btn{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.avatar{width:130px;height:130px;border-radius:50%;margin-bottom:18px;display:grid;place-items:center;position:relative;font-size:2.4rem;font-weight:700}
+.avatar::before{content:"";position:absolute;inset:0;border-radius:50%;padding:4px;background:conic-gradient(var(--a),var(--b),#ff7eb6,var(--a));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3s linear infinite}
+header>.avatar{animation:rise .8s both,float 4s 1s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+.btn{transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:scale(1.08);box-shadow:0 0 25px var(--b)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),#ff7eb6);z-index:3}
+#glow{position:fixed;width:320px;height:320px;margin:-160px;left:-400px;top:0;border-radius:50%;background:radial-gradient(circle,rgba(188,140,255,.18),transparent 70%);pointer-events:none;z-index:-1}
+.chips span{animation:float 3s ease-in-out infinite;transition:border-color .3s,box-shadow .3s}
+.chips span:nth-child(2){animation-delay:.3s}.chips span:nth-child(3){animation-delay:.6s}.chips span:nth-child(4){animation-delay:.9s}
+.chips span:hover{border-color:var(--b);box-shadow:0 0 18px var(--b)}
+.art{width:100%;height:90px;margin-bottom:12px;fill:none;stroke:var(--a);stroke-width:3;stroke-linecap:round}
+.art .route,.art .pulse{stroke-dasharray:100;animation:draw 3s linear infinite}
+.art .pulse{stroke:#ff7eb6}
+.art circle{fill:var(--b);stroke:none}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:-100}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="glow"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav>
+  <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  <button id="theme">Light / Dark</button>
+</nav>
+
+<header>
+  <div class="avatar">RT</div>
+  <p class="muted">Hello, I am 👋</p>
+  <h1>Rugved Gajanan Tikhile</h1>
+  <div id="typed">CSE Engineering Student</div>
+  <a class="btn" href="#projects">View my projects</a>
+</header>
+
+<section id="about" class="reveal">
+  <h2>About Me</h2>
+  <p>I am a Computer Science and Engineering student at G.H. Raisoni, Nagpur. I have learnt the basics of C, Python and Data Structures and Algorithms, and I am now learning Database Management.</p>
+</section>
+
+<section id="skills" class="reveal">
+  <h2>Skills</h2>
+  <div class="chips"><span>C</span><span>Python</span><span>Data Structures &amp; Algorithms</span><span>Database Management (learning)</span></div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card"><svg class="art" viewBox="0 0 240 90" aria-hidden="true"><path class="route" pathLength="100" d="M15 70 H70 V25 H150 V60 H220"/><circle cx="15" cy="70" r="7"/><circle cx="220" cy="60" r="7"/></svg><h3>🗺️ Smart Campus Navigation</h3><p>Navigation around a campus using SVG maps.</p></div>
+    <div class="card"><svg class="art" viewBox="0 0 240 90" aria-hidden="true"><path class="pulse" pathLength="100" d="M10 50 H70 L85 20 L105 75 L120 35 L132 50 H230"/></svg><h3>🩺 Disease Detection System</h3><p>A system built to help detect diseases.</p></div>
+  </div>
+  <div id="repos" class="grid" style="margin-top:18px"></div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Contact</h2>
+  <p id="links" class="muted">Based in Nagpur, India.</p>
+</section>
+
+<footer>© <span id="year"></span> Rugved Gajanan Tikhile</footer>
+
+<script>
+// Fill these in. Empty values stay hidden.
+const GITHUB = "";   // your GitHub username
+const LINKEDIN = ""; // full profile URL
+const EMAIL = "";    // public email
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("year").textContent = new Date().getFullYear();
+$("theme").onclick = () => document.documentElement.classList.toggle("light");
+
+// Typing effect
+const words = ["CSE Engineering Student", "C and Python Learner", "DSA Enthusiast", "Learning Database Management"];
+let w = 0, i = 0, del = false;
+function type() {
+  i += del ? -1 : 1;
+  $("typed").textContent = words[w].slice(0, i);
+  let wait = del ? 40 : 90;
+  if (!del && i === words[w].length) { del = true; wait = 1500; }
+  else if (del && i === 0) { del = false; w = (w + 1) % words.length; }
+  setTimeout(type, wait);
+}
+if (!calm) type();
+
+// Reveal on scroll
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("show")));
+  document.querySelectorAll(".reveal").forEach(s => seen.observe(s));
+}
+
+// Contact links
+[["GitHub", GITHUB && "https://github.com/" + GITHUB], ["LinkedIn", LINKEDIN], ["Email", EMAIL && "mailto:" + EMAIL]]
+  .filter(x => x[1]).forEach(([name, url]) => {
+    const a = document.createElement("a");
+    a.href = url; a.textContent = name; a.className = "btn"; a.style.margin = "12px 10px 0 0";
+    $("links").append(a);
+  });
+
+// Latest GitHub repositories
+if (GITHUB) fetch(`https://api.github.com/users/${GITHUB}/repos?sort=updated&per_page=6`)
+  .then(r => r.ok ? r.json() : [])
+  .then(list => list.forEach(repo => {
+    const card = document.createElement("div"); card.className = "card";
+    const a = document.createElement("a"); a.href = repo.html_url; a.textContent = repo.name;
+    const p = document.createElement("p"); p.textContent = repo.description || repo.language || "";
+    card.append(a, p); $("repos").append(card);
+  }))
+  .catch(() => {});
+
+// Scroll progress, cursor glow and card tilt
+addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("bar").style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+});
+if (!calm) {
+  addEventListener("pointermove", e => { $("glow").style.left = e.clientX + "px"; $("glow").style.top = e.clientY + "px"; });
+  document.querySelectorAll("#projects .card").forEach(card => {
+    card.onpointermove = e => {
+      const r = card.getBoundingClientRect();
+      const rx = (e.clientY - r.top) / r.height - .5, ry = (e.clientX - r.left) / r.width - .5;
+      card.style.transform = `perspective(700px) rotateX(${-rx * 10}deg) rotateY(${ry * 10}deg)`;
+    };
+    card.onpointerleave = () => card.style.transform = "";
+  });
+}
+
+// Moving particle background
+const c = $("bg"), x = c.getContext("2d");
+let dots = [];
+function size() {
+  c.width = innerWidth; c.height = innerHeight;
+  dots = Array.from({length: Math.min(80, innerWidth / 16)}, () => ({
+    x: Math.random() * c.width, y: Math.random() * c.height,
+    dx: Math.random() - .5, dy: Math.random() - .5
+  }));
+}
+function draw() {
+  x.clearRect(0, 0, c.width, c.height);
+  dots.forEach((d, n) => {
+    d.x += d.dx; d.y += d.dy;
+    if (d.x < 0 || d.x > c.width) d.dx *= -1;
+    if (d.y < 0 || d.y > c.height) d.dy *= -1;
+    x.fillStyle = x.strokeStyle = "rgba(88,166,255,.5)";
+    x.beginPath(); x.arc(d.x, d.y, 2, 0, 7); x.fill();
+    dots.slice(n + 1).forEach(e => {
+      if (Math.hypot(d.x - e.x, d.y - e.y) < 110) {
+        x.globalAlpha = .3; x.beginPath(); x.moveTo(d.x, d.y); x.lineTo(e.x, e.y); x.stroke(); x.globalAlpha = 1;
+      }
+    });
+  });
+  requestAnimationFrame(draw);
+}
+if (!calm) { size(); addEventListener("resize", size); draw(); }
+</script>
+</body>
+</html>
